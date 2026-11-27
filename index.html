@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo educativo para describir una foto en español y escucharla.">
+  <title>Asistente visual · Aula</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="etiqueta">PROTOTIPO DE AULA · DWEC</p>
+    <h1>Una foto, una descripción</h1>
+    <p class="intro">Elige una imagen y escucha una breve descripción en español.</p>
+    <p class="aviso">La IA puede equivocarse. No uses este prototipo para orientarte, cruzar una calle o tomar decisiones de seguridad.</p>
+    <section aria-labelledby="tituloFoto">
+      <h2 id="tituloFoto">1. Añade una foto</h2>
+      <div class="acciones">
+        <button id="capturar" type="button">Tomar foto</button>
+        <button id="elegir" type="button" class="secundario">Elegir imagen</button>
+      </div>
+      <input id="camara" type="file" accept="image/*" capture="environment" hidden>
+      <input id="archivo" type="file" accept="image/*" hidden>
+      <p class="ayuda">En el móvil, «Tomar foto» solicita la cámara trasera. Según el navegador, puede aparecer un selector. También puedes elegir una imagen guardada.</p>
+      <img id="foto" alt="Imagen seleccionada para analizar" hidden>
+    </section>
+    <section aria-labelledby="tituloDescripcion">
+      <h2 id="tituloDescripcion">2. Describe la imagen</h2>
+      <p>Al pulsar «Describir», se enviará una copia reducida de la foto a Cloudflare y Groq. No se descargan modelos en el móvil. Usa fotos de objetos, sin personas ni datos personales.</p>
+      <label for="codigo">Código de aula</label>
+      <input id="codigo" type="password" maxlength="128" autocomplete="off" spellcheck="false" aria-describedby="ayudaCodigo">
+      <p id="ayudaCodigo" class="ayuda">Te lo facilitará el profesor. No es la clave de la API. Solo se mantiene mientras esta página está abierta.</p>
+      <div class="acciones">
+        <button id="describir" type="button" disabled>Describir en español</button>
+        <button id="cancelar" type="button" class="secundario" hidden>Cancelar análisis</button>
+      </div>
+      <p id="estado" role="status" aria-live="polite" aria-atomic="true">Para empezar, toma o elige una foto.</p>
+      <div id="resultado" tabindex="-1" aria-labelledby="tituloResultado">
+        <h3 id="tituloResultado">Descripción orientativa</h3>
+        <p id="texto">Aquí aparecerá el resultado en español.</p>
+      </div>
+    </section>
+    <section aria-labelledby="tituloVoz">
+      <h2 id="tituloVoz">3. Escucha el resultado</h2>
+      <div class="acciones">
+        <button id="leer" type="button" disabled>Leer en voz alta</button>
+        <button id="parar" type="button" class="secundario" disabled>Detener voz</button>
+      </div>
+      <p id="estadoVoz" class="ayuda" role="status"></p>
+    </section>
+    <footer>
+      <p>Requiere Internet. La aplicación no guarda fotos ni descripciones en una base de datos; los proveedores aplican sus propias condiciones de tratamiento. La voz depende del navegador y puede usar servicios del sistema.</p>
+      <a href="https://github.com/iesataulfoargentasor/asistente-visual-api/blob/main/GUIA.md">Guía de configuración paso a paso</a>
+    </footer>
+    <noscript>Activa JavaScript para utilizar el prototipo.</noscript>
+  </main>
+</body>
+</html>
