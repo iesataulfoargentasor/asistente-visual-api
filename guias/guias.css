@@ -18,6 +18,21 @@ img { width: 100%; height: auto; display: block; }
 figcaption { font-size: .85rem; margin-top: 8px; }
 pre { white-space: pre; overflow: auto; background: #eef3f5; padding: 18px; border: 1px solid #b7cbd5; font-size: .85rem; line-height: 1.6; tab-size: 2; }
 code { font-family: Consolas, 'Courier New', monospace; }
+.bloque-codigo { margin: 24px 0; }
+.bloque-codigo pre { margin: 0; }
+.barra-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: #e4eef3; border: 1px solid #b7cbd5; border-bottom: 0; padding: 10px 14px; font-size: .85rem; }
+.barra-codigo button { margin-left: auto; min-height: 44px; padding: 8px 14px; border: 2px solid #07566b; border-radius: 6px; background: white; color: #07566b; font: inherit; font-weight: 700; cursor: pointer; }
+.barra-codigo button:hover { background: #07566b; color: white; }
+.barra-codigo button:disabled { opacity: .65; cursor: wait; }
+.estado-copia:not(:empty) { flex-basis: 100%; overflow-wrap: anywhere; }
+/* Colores de alto contraste sobre el fondo claro, sin depender de una CDN. */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #52616a; font-style: italic; }
+.token.keyword, .token.boolean { color: #673598; font-weight: 700; }
+.token.string, .token.char, .token.regex { color: #20652f; }
+.token.number, .token.constant { color: #93420e; }
+.token.function, .token.class-name { color: #005b86; }
+.token.operator, .token.punctuation { color: #384955; }
+.token.property, .token.parameter { color: #182f3e; }
 .tabla { overflow-x: auto; margin: 24px 0; }
 table { border-collapse: collapse; width: 100%; min-width: 500px; }
 td, th { border: 1px solid #b7cbd5; padding: 12px; text-align: left; vertical-align: top; }
@@ -27,4 +42,4 @@ summary { cursor: pointer; font-weight: 700; }
 .saltar { position: absolute; top: -100px; left: 16px; background: white; padding: 12px; }
 .saltar:focus { top: 10px; }
 @media(max-width:600px) { main, header, footer { padding: 20px 16px; } ol { padding-left: 24px; } pre { padding: 12px; } }
-@media print { header, footer, .saltar { display:none; } main { max-width: none; padding: 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; } table { min-width:0; } }
+@media print { header, footer, .saltar, .barra-codigo { display:none; } main { max-width: none; padding: 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; } table { min-width:0; } }

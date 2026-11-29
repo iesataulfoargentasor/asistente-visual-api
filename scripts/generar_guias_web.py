@@ -26,7 +26,11 @@ def shell(title,body):
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(title)}. Material didáctico de DWEC con esquemas y ejemplos.">
-<title>{esc(title)} · DWEC</title><link rel="stylesheet" href="guias.css"></head>
+<title>{esc(title)} · DWEC</title><link rel="stylesheet" href="guias.css">
+<script src="vendor/prism-core.min.js" data-manual defer></script>
+<script src="vendor/prism-clike.min.js" defer></script>
+<script src="vendor/prism-javascript.min.js" defer></script>
+<script src="codigo.js" defer></script></head>
 <body><a class="saltar" href="#contenido">Saltar al contenido</a>
 <header><nav aria-label="Navegación principal"><a href="../">Aplicación</a><a href="./">Índice de guías</a><a href="despliegue.html">Despliegue</a><a href="codigo.html">Código y anexos</a></nav></header>
 <main id="contenido">{body}</main><footer><a href="./">Volver al índice de guías</a> · <a href="https://github.com/iesataulfoargentasor/asistente-visual-api">Repositorio del proyecto</a></footer>
@@ -37,7 +41,11 @@ for key,stem,title in guides:
     blocks=[]; toc=[]; code=[]; skip=False; ids=set(); annex_lines=[]
     def flush():
         if code:
-            blocks.append('<pre tabindex="0" aria-label="Código JavaScript"><code>'+esc('\n'.join(code))+'</code></pre>'); code.clear()
+            contenido='\n'.join(code)
+            esquema=contenido.startswith(('NAVEGADOR', 'Navegador  '))
+            lenguaje='language-none' if esquema else 'language-javascript'
+            etiqueta='Esquema de comunicación' if esquema else 'Código JavaScript'
+            blocks.append(f'<pre tabindex="0" aria-label="{etiqueta}"><code class="{lenguaje}">'+esc(contenido)+'</code></pre>'); code.clear()
     with ZipFile(DEST/(stem+'.docx')) as z:
         rels={r.attrib['Id']:r.attrib['Target'] for r in ET.fromstring(z.read('word/_rels/document.xml.rels'))}
         body=ET.fromstring(z.read('word/document.xml')).find('w:body',NS)

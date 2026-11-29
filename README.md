@@ -13,6 +13,8 @@ Prototipo educativo en HTML, CSS y JavaScript. Describe una foto en español y p
 1. [Guía de despliegue en la web](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/despliegue.html).
 2. [Explicación del código y anexos en la web](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/codigo.html).
 
+Los bloques JavaScript incluyen resaltado de sintaxis y un botón **Copiar código**, también en los anexos completos. Si el navegador no permite copiar automáticamente, el bloque queda seleccionado para copiarlo manualmente. El resaltado usa Prism 1.29.0, incluido localmente en `guias/vendor` con su licencia MIT; no necesita una CDN. Sin JavaScript, el código sigue siendo legible y seleccionable.
+
 ## Guías en PDF y Word
 
 Guías con esquemas y actividades. Abre el PDF para consultarlas desde el móvil sin necesitar Word, o descarga la versión editable:
