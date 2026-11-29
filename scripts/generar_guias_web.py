@@ -23,7 +23,7 @@ def slug(s):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+','-',s).strip('-')
 def shell(title,body):
-    return f'''<!doctype html>
+    pagina = f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(title)}. Material didáctico de DWEC con esquemas y ejemplos.">
 <title>{esc(title)} · DWEC</title><link rel="stylesheet" href="guias.css">
@@ -35,6 +35,15 @@ def shell(title,body):
 <header><nav aria-label="Navegación principal"><a href="../">Aplicación</a><a href="./">Índice de guías</a><a href="despliegue.html">Despliegue</a><a href="codigo.html">Código y anexos</a></nav></header>
 <main id="contenido">{body}</main><footer><a href="./">Volver al índice de guías</a> · <a href="https://github.com/iesataulfoargentasor/asistente-visual-api">Repositorio del proyecto</a></footer>
 </body></html>'''
+    # Abrimos otros documentos y páginas aparte, conservando las anclas del índice.
+    return re.sub(r'<a\b[^>]*>', enlace_nueva_pestana, pagina)
+
+def enlace_nueva_pestana(match):
+    etiqueta = match.group(0)
+    href = re.search(r'href="([^"]*)"', etiqueta)
+    if not href or href.group(1).startswith('#'):
+        return etiqueta
+    return etiqueta[:-1] + ' target="_blank" rel="noopener noreferrer" title="Se abre en una pestaña o ventana nueva">'
 guides=[('despliegue','Guia_Despliegue_Asistente_Visual_Groq_Cloudflare_Visual','Despliegue con Groq y Cloudflare'),('codigo','Guia_Codigo_Asistente_Visual_API_Con_Anexos_Visual','Código de la aplicación y anexos')]
 all_tocs=[]
 for key,stem,title in guides:
