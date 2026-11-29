@@ -4,7 +4,16 @@ Prototipo educativo en HTML, CSS y JavaScript. Describe una foto en español y p
 
 **Web:** https://iesataulfoargentasor.github.io/asistente-visual-api/
 
-**[Configuración paso a paso](GUIA.md)**. La web se publica con `API_URL` vacía: es necesario crear el Worker y configurar sus secretos antes de describir imágenes.
+**[Configuración paso a paso](GUIA.md)**. Esta versión ya incluye la URL del Worker del aula. Para desplegar tu propia copia, crea tu Worker, configura sus secretos y sustituye `API_URL` en `config.js`.
+
+## Guías visuales para descargar
+
+Documentos Word para seguir la práctica en clase, con esquemas y actividades:
+
+- **[Descargar guía visual de despliegue (Word, 13 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Despliegue_Asistente_Visual_Groq_Cloudflare_Visual.docx)**: función de cada servicio, configuración de Groq y Cloudflare, publicación en Pages y resolución de errores.
+- **[Descargar guía visual del código y sus anexos (Word, 19 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Codigo_Asistente_Visual_API_Con_Anexos_Visual.docx)**: llamadas `fetch`, validaciones del Worker y código completo comentado de `app.js` y `worker.mjs`.
+
+Los documentos se guardan en la carpeta [`guias`](guias/). No contienen claves ni códigos de acceso reales. Los anexos corresponden a la versión comentada `9ec44df`.
 
 ## Cómo se relacionan los archivos
 
