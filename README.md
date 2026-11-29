@@ -6,7 +6,14 @@ Prototipo educativo en HTML, CSS y JavaScript. Describe una foto en español y p
 
 **[Configuración paso a paso](GUIA.md)**. Esta versión ya incluye la URL del Worker del aula. Para desplegar tu propia copia, crea tu Worker, configura sus secretos y sustituye `API_URL` en `config.js`.
 
-## Guías visuales para descargar
+## Guías visuales para leer en la web
+
+**[Índice de guías para los alumnos](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/)**. Lectura directa sin descargar archivos, con índices por apartados, esquemas ampliables y código completo comentado.
+
+1. [Guía de despliegue en la web](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/despliegue.html).
+2. [Explicación del código y anexos en la web](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/codigo.html).
+
+## Guías en PDF y Word
 
 Guías con esquemas y actividades. Abre el PDF para consultarlas desde el móvil sin necesitar Word, o descarga la versión editable:
 
@@ -19,6 +26,8 @@ Versiones Word:
 - **[Descargar guía visual del código y sus anexos (Word, 19 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Codigo_Asistente_Visual_API_Con_Anexos_Visual.docx)**: llamadas `fetch`, validaciones del Worker y código completo comentado de `app.js` y `worker.mjs`.
 
 Los documentos se guardan en la carpeta [`guias`](guias/). No contienen claves ni códigos de acceso reales. Los anexos corresponden a la versión comentada `9ec44df`.
+
+Para actualizar las páginas web a partir de los Word publicados, ejecuta `python scripts/generar_guias_web.py` con Python 3. El generador conserva las imágenes y comprueba que los anexos coincidan con los archivos de código del repositorio. Después publica los HTML y las imágenes generadas junto con los documentos actualizados.
 
 ## Cómo se relacionan los archivos
 
