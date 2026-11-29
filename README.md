@@ -8,7 +8,12 @@ Prototipo educativo en HTML, CSS y JavaScript. Describe una foto en español y p
 
 ## Guías visuales para descargar
 
-Documentos Word para seguir la práctica en clase, con esquemas y actividades:
+Guías con esquemas y actividades. Abre el PDF para consultarlas desde el móvil sin necesitar Word, o descarga la versión editable:
+
+- **[Abrir guía visual de despliegue en PDF (13 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Despliegue_Asistente_Visual_Groq_Cloudflare_Visual.pdf)**.
+- **[Abrir guía visual del código y sus anexos en PDF (19 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Codigo_Asistente_Visual_API_Con_Anexos_Visual.pdf)**. Incluye el código completo comentado.
+
+Versiones Word:
 
 - **[Descargar guía visual de despliegue (Word, 13 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Despliegue_Asistente_Visual_Groq_Cloudflare_Visual.docx)**: función de cada servicio, configuración de Groq y Cloudflare, publicación en Pages y resolución de errores.
 - **[Descargar guía visual del código y sus anexos (Word, 19 páginas)](https://iesataulfoargentasor.github.io/asistente-visual-api/guias/Guia_Codigo_Asistente_Visual_API_Con_Anexos_Visual.docx)**: llamadas `fetch`, validaciones del Worker y código completo comentado de `app.js` y `worker.mjs`.
